@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>study.log — summer tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- <div class="scanline"></div> -->
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">&gt;_</span>
+    <span class="brand-text">study<span class="dim">.log</span></span>
+  </div>
+  <div class="topbar-meta">
+    <span id="today-date">—</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO / BOOT SEQUENCE -->
+  <section class="hero" id="hero">
+    <div class="boot-line">$ whoami</div>
+    <h1 class="boot-headline">CE student, prepping for internship season next summer inshallah.</h1>
+    <p class="boot-sub">Every logged session is a commit toward next summer.</p>
+
+    <div class="stat-row" id="stat-row">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-streak">0</div>
+        <div class="stat-label">day streak</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-longest">0</div>
+        <div class="stat-label">longest streak</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-week">0h 0m</div>
+        <div class="stat-label">this week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total">0h 0m</div>
+        <div class="stat-label">total logged</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEATMAP -->
+  <section class="panel" id="heatmap-panel">
+    <div class="panel-head">
+      <h2>commit history</h2>
+      <span class="panel-note">last 13 weeks — darker sage = more focused time</span>
+    </div>
+    <div class="heatmap-scroll">
+      <div class="heatmap" id="heatmap"></div>
+    </div>
+    <div class="heatmap-legend">
+      <span>less</span>
+      <div class="legend-swatch" data-level="0"></div>
+      <div class="legend-swatch" data-level="1"></div>
+      <div class="legend-swatch" data-level="2"></div>
+      <div class="legend-swatch" data-level="3"></div>
+      <div class="legend-swatch" data-level="4"></div>
+      <span>more</span>
+    </div>
+  </section>
+
+  <div class="two-col">
+
+    <!-- LOG FORM -->
+    <section class="panel" id="log-panel">
+      <div class="panel-head">
+        <h2>log a session</h2>
+      </div>
+      <form id="session-form">
+        <div class="field-row">
+          <label for="course-select">course</label>
+          <div class="course-input-group">
+            <select id="course-select"></select>
+            <button type="button" id="add-course-btn" class="ghost-btn" title="Add a new course">+ new</button>
+          </div>
+        </div>
+
+        <div class="field-row" id="new-course-row" hidden>
+          <label for="new-course-name">new course name</label>
+          <input type="text" id="new-course-name" placeholder="e.g. Fast.ai Practical DL">
+        </div>
+
+        <div class="field-row">
+          <label for="topic-input">topic</label>
+          <input type="text" id="topic-input" placeholder="e.g. transformers, backprop, CNNs">
+        </div>
+
+        <div class="field-row field-row-split">
+          <div>
+            <label for="date-input">date</label>
+            <input type="date" id="date-input">
+          </div>
+          <div>
+            <label for="duration-input">minutes</label>
+            <input type="number" id="duration-input" min="1" max="600" placeholder="45">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label for="notes-input">notes <span class="dim">(optional)</span></label>
+          <textarea id="notes-input" rows="2" placeholder="what clicked, what didn't"></textarea>
+        </div>
+
+        <button type="submit" class="primary-btn">log session</button>
+      </form>
+    </section>
+
+    <!-- COURSE PROGRESS -->
+    <section class="panel" id="courses-panel">
+      <div class="panel-head">
+        <h2>by course</h2>
+      </div>
+      <div id="course-progress-list" class="course-progress-list">
+        <p class="empty-note">Log a session to see your course breakdown.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- SESSION LOG -->
+  <section class="panel" id="sessions-panel">
+    <div class="panel-head">
+      <h2>recent sessions</h2>
+      <span class="panel-note" id="session-count">0 logged</span>
+    </div>
+    <div id="session-list" class="session-list">
+      <p class="empty-note">No sessions yet. Your first log entry starts the streak.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>In creating this study habit tracker website, I collaborated with Claude (Anthropic) to draft the HTML, CSS, and JavaScript for the site's structure, data model, local storage logic, and visual design. I directed the project by defining the goals (a well-structured, motivating way to track my AI/ML self-study over summer 2026 ahead of internship season), specifying the tech stack (HTML/CSS/JS), and identifying the features that mattered to me (course tracking, streaks, and a visual progress view). I reviewed the generated code and functionality by running the site directly, testing the session-logging and course-tracking behavior, and evaluating the visual design against my own sense of what would keep me motivated, requesting changes where the output didn't match my expectations. I affirm that I understand what the code does and why, and that the final site reflects my own judgment about what makes this tool useful for my specific goal. While AI assistance was central to writing the implementation, I take full responsibility for the tool, its behavior, and its use throughout the summer. This statement is provided as part of an academic exercise (AI Fluency Framework Foundations) in the spirit of transparency about AI's role in the process.</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
