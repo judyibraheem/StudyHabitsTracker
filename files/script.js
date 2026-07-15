@@ -67,6 +67,14 @@ function uid() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }
 
+function readFileAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
 /* ---------- Streak calculation ---------- */
 
 function getStudyDaysSet() {
@@ -268,6 +276,7 @@ function renderSessionList() {
         <div class="session-course">${escapeHTML(s.course)}</div>
         <div class="session-topic">${escapeHTML(s.topic || 'General study')}</div>
         ${s.notes ? `<div class="session-notes">${escapeHTML(s.notes)}</div>` : ''}
+        ${s.certificate ? `<img src="${s.certificate}" class="session-cert-thumb" alt="Certificate for ${escapeHTML(s.course)}">` : ''}
       </div>
       <div class="session-meta">
         <span class="session-duration">${s.duration}m</span>
@@ -336,7 +345,7 @@ function init() {
     if (!row.hidden) document.getElementById('new-course-name').focus();
   });
 
-  document.getElementById('session-form').addEventListener('submit', (e) => {
+  document.getElementById('session-form').addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const newCourseInput = document.getElementById('new-course-name');
@@ -359,6 +368,9 @@ function init() {
       document.getElementById('duration-input').focus();
       return;
     }
+
+    const certificateFile = document.getElementById('certificate-input').files[0];
+    const certificate = certificateFile ? await readFileAsDataURL(certificateFile) : null;
 
     addSession({ id: uid(), date, course, topic, duration, notes });
 
